@@ -32,6 +32,21 @@ jobs:
       - name: Quarto uses the workspace Python
         run: uv run --locked quarto check jupyter
 
+      # posit.byui.edu (Unit 1 data) sends its certificate without the DigiCert
+      # intermediate. macOS and Windows fetch the missing certificate themselves;
+      # Linux doesn't, so loading Unit 1 data fails there. Until the server is
+      # fixed, add the intermediate on the Linux runner and leave a warning. The
+      # step does nothing once the server sends the full chain.
+      - name: Work around posit.byui.edu's incomplete certificate chain
+        if: runner.os == 'Linux'
+        run: |
+          if ! echo | openssl s_client -connect posit.byui.edu:443 -servername posit.byui.edu -verify_return_error >/dev/null 2>&1; then
+            echo "::warning::posit.byui.edu sends an incomplete certificate chain, so Linux students can't load Unit 1 data. Adding the DigiCert intermediate on this runner."
+            curl -fsSL http://cacerts.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crt | openssl x509 -inform DER -out digicert-g2-intermediate.crt
+            sudo cp digicert-g2-intermediate.crt /usr/local/share/ca-certificates/
+            sudo update-ca-certificates
+          fi
+
       - name: Render every template to HTML
         run: bash .github/render-templates.sh html
 
