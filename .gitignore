@@ -1,0 +1,16 @@
+# Python environment (uv sync rebuilds it)
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Quarto caches and rendered output (submit the rendered file, don't commit it)
+.quarto/
+_freeze/
+*_files/
+projects/**/*.html
+projects/**/*.pdf
+projects/**/*.typ
+
+# OS clutter
+.DS_Store
+Thumbs.db
