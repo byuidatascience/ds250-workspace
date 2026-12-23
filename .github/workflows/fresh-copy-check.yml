@@ -1,0 +1,38 @@
+name: Fresh-copy check
+
+# A fresh copy of the workspace must install and render every project template
+# on the three operating systems students use.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  render:
+    # Run only in the template repo, not in students' copies of it.
+    if: github.repository == 'byuidatascience/ds250-workspace'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Install Python, packages and Quarto
+        run: uv sync --locked
+
+      - name: Quarto uses the workspace Python
+        run: uv run --locked quarto check jupyter
+
+      - name: Render every template to HTML
+        run: bash .github/render-templates.sh html
+
+      - name: Render every template to PDF (Typst, no LaTeX)
+        if: runner.os == 'Linux'
+        run: bash .github/render-templates.sh typst
