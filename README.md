@@ -50,6 +50,8 @@ uv run quarto render projects/unit1/unit1_task1_template.qmd --to typst
 
 Charts made with lets-plot show up in the HTML file but not yet in the PDF.
 
+The Unit 3 baseball database (63 MB) downloads by itself the first time you render a Unit 3 project. If you want to run cells before your first render, get it first with `uv run python scripts/get_baseball_db.py`.
+
 ## If something goes wrong
 
 - **`uv: command not found`**: close the terminal and open a new one, or restart VS Code.
@@ -59,4 +61,3 @@ Charts made with lets-plot show up in the HTML file but not yet in the PDF.
 ## Not supported yet
 
 - **Windows on ARM** (for example, Snapdragon laptops): one course package, lets-plot, has no version for it yet.
-- **Unit 3**: the baseball database isn't included yet. Follow the task page's instructions to download it for now.

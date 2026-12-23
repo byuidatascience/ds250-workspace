@@ -1,0 +1,6 @@
+project:
+  # Render only the project templates (not README.md or other notes).
+  render:
+    - projects/**/*.qmd
+  # Download the Unit 3 baseball database the first time a project needs it.
+  pre-render: scripts/get_baseball_db.py

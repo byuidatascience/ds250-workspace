@@ -7,12 +7,9 @@ format="${1:?usage: render-templates.sh html|typst}"
 
 # Templates that cannot render on a fresh copy yet.
 skip=(
-  # TODO(#3): needs the baseball database (lahmansbaseballdb.sqlite), which the
-  # helper from #3 will download. Remove from this list once #3 lands.
-  "projects/unit3/unit3_task1_template.qmd"
-  # TODO(#3): needs the baseball database, AND its starter cell runs an empty SQL
-  # query that errors even with the database present (a template-content fix on
-  # the course website). Remove once both are fixed.
+  # Its starter cell runs an empty SQL query, which errors even with the baseball
+  # database present. The fix belongs in the course website's template; remove
+  # this line once the fixed template is copied here.
   "projects/unit3/unit3_task2_template.qmd"
 )
 
