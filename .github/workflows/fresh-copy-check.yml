@@ -4,6 +4,7 @@ name: Fresh-copy check
 # on the three operating systems students use.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -22,7 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes no major-version tag, so pin the release.
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install Python, packages and Quarto
         run: uv sync --locked
