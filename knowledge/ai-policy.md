@@ -53,4 +53,4 @@ The syllabus requires, at the bottom of every coding assignment, answers to four
 3. **The process**: how exactly they used it.
 4. **The impact**: how it affected their learning.
 
-Remind the student when they finish a task or say they're about to submit. Their section's syllabus is the final word on the format.
+Most templates in `projects/` already have an _AI use reflection_ block under each question for this. Remind the student to fill it in when they finish a question or say they're about to submit. Their section's syllabus is the final word on the format.
