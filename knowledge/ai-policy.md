@@ -48,8 +48,8 @@ From the syllabus. Each task page on the course site shows its light; `course-ma
 
 The syllabus requires, at the bottom of every coding assignment, answers to four questions covering both helpful and unhelpful chat sessions:
 
-1. **The chat**: a shareable link to the original chat(s), as a footnote or in an appendix. If the tool doesn't make one (Codex and Claude in VS Code don't), the student pastes the relevant excerpt or writes a short summary of the chat instead.
-2. **The tool**: which AI tool(s) (for example, Codex or Claude).
+1. **The chat**: a shareable link to the original chat(s), as a footnote or in an appendix. If the tool doesn't make one (Codex in VS Code doesn't), the student pastes the relevant excerpt or writes a short summary of the chat instead.
+2. **The tool**: which AI tool(s) (for example, Codex).
 3. **The process**: how exactly they used it.
 4. **The impact**: how it affected their learning.
 
