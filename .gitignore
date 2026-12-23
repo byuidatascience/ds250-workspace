@@ -11,6 +11,14 @@ projects/**/*.html
 projects/**/*.pdf
 projects/**/*.typ
 
+# Quarto adds these to a project's .gitignore on first render
+/.quarto/
+**/*.quarto_ipynb
+
+# The Unit 3 baseball database downloads on first render (63 MB, not committed)
+*.sqlite
+*.sqlite*.part
+
 # OS clutter
 .DS_Store
 Thumbs.db
