@@ -29,6 +29,10 @@ jobs:
       - name: Install Python, packages and Quarto
         run: uv sync --locked
 
+      # The Codex and Claude copies of the tutor skills must match skills/.
+      - name: Tutor skill copies match skills/
+        run: uv run --locked python scripts/sync_skills.py --check
+
       - name: Quarto uses the workspace Python
         run: uv run --locked quarto check jupyter
 
